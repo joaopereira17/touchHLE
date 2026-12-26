@@ -43,6 +43,11 @@ jobs:
           sudo apt-get install -y cmake ninja-build
           cargo install cargo-ndk
 
+      - name: Download Boost
+        run: |
+          mkdir -p vendor/boost
+          curl -L https://archives.boost.io/release/1.84.0/source/boost_1_84_0.tar.gz | tar -xz --strip-components=1 -C vendor/boost
+
       - name: Build APK
         env:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
