@@ -60,7 +60,6 @@ jobs:
           ANDROID_NDK_ROOT: ${{ steps.setup-ndk.outputs.ndk-path }}
           ANDROID_SDK_HOME: ${{ env.ANDROID_HOME }}
           CMAKE_POLICY_VERSION_MINIMUM: "3.5"
-          RUSTFLAGS: "-C target-cpu=cortex-a55"
         run: |
           mkdir -p android/app/src/main/assets
           cat << 'EOF' > android/app/src/main/assets/touchHLE_options.txt
