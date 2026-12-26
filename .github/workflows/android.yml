@@ -60,7 +60,13 @@ jobs:
           ANDROID_NDK_ROOT: ${{ steps.setup-ndk.outputs.ndk-path }}
           ANDROID_SDK_HOME: ${{ env.ANDROID_HOME }}
           CMAKE_POLICY_VERSION_MINIMUM: "3.5"
+          RUSTFLAGS: "-C target-cpu=generic"
         run: |
+          mkdir -p android/app/src/main/assets
+          cat << 'EOF' > android/app/src/main/assets/touchHLE_options.txt
+          --scale-hack=1
+          --preferred-languages=pt
+          EOF
           mkdir -p .android android/.android android/app/.android
           keytool -genkey -v -keystore android/app/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           cp android/app/.android/debug.keystore android/.android/debug.keystore
