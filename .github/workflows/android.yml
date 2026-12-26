@@ -57,9 +57,11 @@ jobs:
       - name: Build Standalone APK
         env:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
+          ANDROID_NDK_ROOT: ${{ steps.setup-ndk.outputs.ndk-path }}
           ANDROID_SDK_HOME: ${{ env.ANDROID_HOME }}
           CMAKE_POLICY_VERSION_MINIMUM: "3.5"
         run: |
+          mkdir -p target/aarch64-linux-android/release/deps
           cd android
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           echo "ndk.dir=${{ steps.setup-ndk.outputs.ndk-path }}" >> local.properties
