@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Sims Medieval Standalone APK
 
 on:
   workflow_dispatch:
@@ -40,7 +40,7 @@ jobs:
       - name: Install cargo-ndk and dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build
+          sudo apt-get install -y cmake ninja-build pkg-config
           cargo install cargo-ndk
 
       - name: Download Boost
@@ -48,18 +48,25 @@ jobs:
           mkdir -p vendor/boost
           curl -L https://archives.boost.io/release/1.84.0/source/boost_1_84_0.tar.gz | tar -xz --strip-components=1 -C vendor/boost
 
-      - name: Build APK
+      - name: Prepare Standalone Game IPA
+        run: |
+          mkdir -p android/app/src/main/standalone_assets
+          curl -L "https://litter.catbox.moe/5b7pjiskvi0pp0vs.ipa" -o android/app/src/main/standalone_assets/bundled_game.ipa
+          ls -lh android/app/src/main/standalone_assets/bundled_game.ipa
+
+      - name: Build Standalone APK
         env:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
-          ANDROID_NDK_ROOT: ${{ steps.setup-ndk.outputs.ndk-path }}
+          ANDROID_SDK_HOME: ${{ env.ANDROID_HOME }}
+          CMAKE_POLICY_VERSION_MINIMUM: "3.5"
         run: |
           cd android
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           echo "ndk.dir=${{ steps.setup-ndk.outputs.ndk-path }}" >> local.properties
-          gradle assembleDebug --no-daemon --stacktrace
+          gradle assembleRelease -PSTANDALONE_SIMS=true --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: touchHLE-android-apk
-          path: android/**/outputs/apk/**/*.apk
+          name: The-Sims-Medieval-Standalone-APK
+          path: android/app/build/outputs/apk/release/*.apk
