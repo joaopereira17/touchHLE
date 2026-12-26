@@ -34,7 +34,7 @@ jobs:
         uses: nttld/setup-ndk@v1
         id: setup-ndk
         with:
-          ndk-version: r26b
+          ndk-version: r25b
           add-to-path: true
 
       - name: Install cargo-ndk and dependencies
